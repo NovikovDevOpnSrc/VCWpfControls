@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-11-29
+
+The Monokai minor: `GridTheme.Monokai` — the second chained palette (classic
+#272822/#F8F8F2 surfaces, #49483E selection, cyan accent, orange current cell, pink
+now-line; the comment gray brightened to pass the WCAG gate), selectable in the demo
+settings and guarded by token/parity/WCAG tests.
+
 ### Added
 - **Themes: Monokai (`GridTheme.Monokai`).** The second chained palette — Dark.xaml
   merged for every template and implicit style, only the 22 brush tokens overridden:
