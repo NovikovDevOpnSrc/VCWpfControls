@@ -40,9 +40,9 @@ public class PasteTests
                 System.Windows.Clipboard.SetDataObject(text, copy: true);
                 return;
             }
-            catch (COMException) when (attempt < 20)
+            catch (COMException) when (attempt < 40)
             {
-                System.Threading.Thread.Sleep(150);
+                System.Threading.Thread.Sleep(250);
             }
         }
     }

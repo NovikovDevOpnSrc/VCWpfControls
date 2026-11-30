@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Regression (0.5.9, issue #18): the themed TabControl cut the tab content out of the
+  UIA tree.** `TabControlAutomationPeer` collects the selected tab's automation children
+  THROUGH the template part named `PART_SelectedContentHost`; the chrome-II template's
+  ContentPresenter was nameless — the content RENDERED fine but screen readers and every
+  UIA client (the pilot consumer's whole FlaUI suite) saw an empty TabControl. The part
+  is now named in Light/Dark/HighContrast (the chained palettes inherit it). Guard:
+  `TabControlAutomationTests` — a themed TabControl's content button must be reachable
+  through the automation peer tree (injection-validated: the nameless presenter turns it
+  red). Also: PasteTests' clipboard retry window 3s -> 10s (the local-contention flake).
+
 ## [0.7.0] — 2026-11-29
 
 The Monokai minor: `GridTheme.Monokai` — the second chained palette (classic
