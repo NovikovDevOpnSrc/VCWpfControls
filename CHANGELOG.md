@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-11-30
+
+The issue-#18 hotfix: the themed TabControl's nameless ContentPresenter cut the tab
+content out of the UIA tree (screen readers and UIA clients saw an empty control since
+0.5.9) — the presenter is now the named `PART_SelectedContentHost` part that
+`TabControlAutomationPeer` looks up. Guarded by `TabControlAutomationTests`.
+
 ### Fixed
 - **Regression (0.5.9, issue #18): the themed TabControl cut the tab content out of the
   UIA tree.** `TabControlAutomationPeer` collects the selected tab's automation children
