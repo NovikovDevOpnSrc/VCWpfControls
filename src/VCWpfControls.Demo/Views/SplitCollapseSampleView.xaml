@@ -18,7 +18,7 @@
 
         <TextBlock Grid.Row="0" Grid.ColumnSpan="3" TextWrapping="Wrap" Margin="0,0,0,12"
                    Foreground="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}"
-                   Text="Drag the dot grips to resize; click a panel header (or focus it and press Space) to collapse. The panel exposes UIA ExpandCollapse for screen readers." />
+                   Text="Drag the dot grip to resize the columns; click a panel header (or focus it and press Space) to collapse — the panels below slide up. The panels expose UIA ExpandCollapse for screen readers." />
 
         <!-- Top-aligned + MaxHeight: the collapsed card shrinks to the header band,
              and in a tight window the grid scrolls INSIDE the capped card instead of
@@ -37,10 +37,12 @@
         <Grid Grid.Row="1" Grid.Column="2">
             <Grid.RowDefinitions>
                 <!-- Auto rows: a collapsed panel's desired size is header-only, so the
-                     splitter and everything below SLIDES UP — a star row would stretch
-                     the empty card and the neighbors would never move. -->
+                     panels below SLIDE UP — a star row would stretch the empty card and
+                     the neighbors would never move. NOTE: no splitter between the
+                     collapsible panels on purpose — dragging a GridSplitter converts
+                     Auto rows to FIXED pixel heights and the collapse stops reflowing
+                     (a huge empty card remains). -->
                 <RowDefinition Height="Auto" MinHeight="40" />
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
@@ -51,11 +53,7 @@
                            Text="Panels are cards (1px frame, radius 8): the header is a 32px toggle with a chevron, the content folds away while the header stays — the dock-tool-window shape. Splitters work in both orientations; the grip lights up with the accent color on hover and keyboard focus." />
             </panels:CollapsiblePanel>
 
-            <GridSplitter Grid.Row="1" Height="6" Margin="0,8,0,8"
-                          HorizontalAlignment="Stretch" VerticalAlignment="Center"
-                          AutomationProperties.Name="Resize notes" />
-
-            <panels:CollapsiblePanel Grid.Row="2" Header="Summary (starts collapsed)" IsCollapsed="True">
+            <panels:CollapsiblePanel Grid.Row="1" Margin="0,12,0,0" Header="Summary (starts collapsed)" IsCollapsed="True">
                 <TextBlock TextWrapping="Wrap"
                            Foreground="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}"
                            Text="This panel started collapsed — a common side-panel default." />

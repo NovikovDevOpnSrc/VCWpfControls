@@ -61,3 +61,12 @@ collapsing slides everything under it up:
 
 For a side panel next to a splitter, `VerticalAlignment="Top"` on the panel makes the
 collapsed card visibly shrink to the header band instead of an empty stretched frame.
+
+### Splitters and collapsible panels
+
+Never put a `GridSplitter` between two `Auto` rows that host collapsible panels:
+dragging converts the Auto rows to FIXED pixel heights, and from that moment the
+collapse stops reflowing — the card stretches to the frozen row and a huge empty frame
+remains. Splitters resize CONTENT areas; collapsible panels reflow through Auto sizing —
+combine them orthogonally (a splitter between columns works fine with panels that
+collapse vertically), not in the same axis.

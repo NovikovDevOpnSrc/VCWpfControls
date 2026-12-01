@@ -44,6 +44,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   caps with `MaxHeight` so in a tight window the grid scrolls INSIDE the card instead
   of being cut. Regression: `ConstrainedCard_NeverPaintsBeyondItsFrame` (the constraint
   is honored + the frame clips) — injection-validated: removing the clip turns it red.
+- **Panels demo/docs: never put a splitter between collapsible panels.** Dragging a
+  `GridSplitter` converts the `Auto` rows to fixed pixel heights — the collapse stops
+  reflowing and a huge empty card remains (user report after dragging the horizontal
+  splitter). The demo's horizontal splitter is gone (the vertical one stays — orthogonal
+  to the vertical collapse, no conflict); the rule is documented in panels.md
+  (en/ru/zh).
 
 ## [0.7.1] — 2026-11-30
 
