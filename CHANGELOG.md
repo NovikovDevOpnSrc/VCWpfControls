@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-02
+
+The panels minor: the new `CollapsiblePanel` control and the themed `GridSplitter`, plus
+a hardening sweep from the first users of the panel — the header click double-toggle,
+the collapse-reflow layout patterns (Auto cells, no splitters between collapsibles), the
+card-frame clip, the column-header leak past the viewport, and the automation-peer
+bounds.
+
 ### Added
 - **Panels: `CollapsiblePanel` + themed `GridSplitter`.** A card panel with an
   always-visible header and a chevron — the content folds away while the header stays
