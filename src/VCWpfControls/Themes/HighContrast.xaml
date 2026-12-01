@@ -957,4 +957,41 @@
            BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
+
+    <!-- GridSplitter: 6px transparent track with a three-dot grip; the grip goes accent
+         on hover/drag (Win11 divider look). Works vertical AND horizontal. -->
+    <Style TargetType="GridSplitter">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinWidth" Value="6" />
+        <Setter Property="MinHeight" Value="6" />
+        <Setter Property="ShowsPreview" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static grid:GridResources.FocusVisualKey}}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GridSplitter">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Ellipse x:Name="Dot1" Width="3" Height="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-7,0,0"
+                                 Fill="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}" Opacity="0.55" />
+                        <Ellipse x:Name="Dot2" Width="3" Height="3" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Fill="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}" Opacity="0.55" />
+                        <Ellipse x:Name="Dot3" Width="3" Height="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,7,0,0"
+                                 Fill="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}" Opacity="0.55" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Dot1" Property="Fill" Value="{DynamicResource {x:Static grid:GridResources.AccentKey}}" />
+                            <Setter TargetName="Dot2" Property="Fill" Value="{DynamicResource {x:Static grid:GridResources.AccentKey}}" />
+                            <Setter TargetName="Dot3" Property="Fill" Value="{DynamicResource {x:Static grid:GridResources.AccentKey}}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Dot1" Property="Fill" Value="{DynamicResource {x:Static grid:GridResources.AccentKey}}" />
+                            <Setter TargetName="Dot2" Property="Fill" Value="{DynamicResource {x:Static grid:GridResources.AccentKey}}" />
+                            <Setter TargetName="Dot3" Property="Fill" Value="{DynamicResource {x:Static grid:GridResources.AccentKey}}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

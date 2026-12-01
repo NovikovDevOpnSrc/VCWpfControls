@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Panels: `CollapsiblePanel` + themed `GridSplitter`.** A card panel with an
+  always-visible header and a chevron — the content folds away while the header stays
+  (the dock-tool-window shape, unlike the inline `Expander`): `Header`, two-way
+  `IsCollapsed`, `CollapsedStateChanged`, Space/Enter keyboard toggling, and a full
+  automation surface (ExpandCollapse pattern, the header text as the announced name, the
+  control's automation id honored). The stock `GridSplitter` gets an implicit themed
+  style in every palette: a 6px transparent track with a three-dot grip that lights up
+  with the accent on hover/keyboard focus; both orientations, `ShowsPreview` on.
+  Demo page "Split & collapse" (panel + vertical and horizontal splitters); guards:
+  `CollapsiblePanelTests` (fold/keyboard/peer, injection-validated), the implicit-style
+  parity guard picks up the splitter, `SplitCollapsePageTests` e2e (collapse through the
+  real UIA channel removes the grid from the tree, expand restores it). Docs:
+  panels.md (en/ru/zh).
+
 ## [0.7.1] — 2026-11-30
 
 The issue-#18 hotfix: the themed TabControl's nameless ContentPresenter cut the tab

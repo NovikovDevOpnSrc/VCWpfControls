@@ -1,0 +1,57 @@
+<UserControl x:Class="VCWpfControls.Demo.Views.SplitCollapseSampleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:grid="clr-namespace:VCWpfControls.Grid;assembly=VCWpfControls"
+             xmlns:panels="clr-namespace:VCWpfControls.Panels;assembly=VCWpfControls">
+    <Grid Margin="24,16,24,16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.6*" MinWidth="280" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" MinWidth="240" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="3" TextWrapping="Wrap" Margin="0,0,0,12"
+                   Foreground="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}"
+                   Text="Drag the dot grips to resize; click a panel header (or focus it and press Space) to collapse. The panel exposes UIA ExpandCollapse for screen readers." />
+
+        <panels:CollapsiblePanel Grid.Row="1" Grid.Column="0" Header="Employee list"
+                                 AutomationProperties.AutomationId="SplitCollapsePanel">
+            <grid:GridControl ItemsSource="{Binding Employees}"
+                         AutoGenerateColumns="True" RowHeight="26" FrozenColumnCount="1" />
+        </panels:CollapsiblePanel>
+
+        <GridSplitter Grid.Row="1" Grid.Column="1" Width="6" Margin="8,0,8,0"
+                      HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                      AutomationProperties.Name="Resize employee list" />
+
+        <Grid Grid.Row="1" Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="120" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <panels:CollapsiblePanel Grid.Row="0" Header="Notes" IsCollapsed="False">
+                <TextBlock TextWrapping="Wrap"
+                           Foreground="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}"
+                           Text="Panels are cards (1px frame, radius 8): the header is a 32px toggle with a chevron, the content folds away while the header stays — the dock-tool-window shape. Splitters work in both orientations; the grip lights up with the accent color on hover and keyboard focus." />
+            </panels:CollapsiblePanel>
+
+            <GridSplitter Grid.Row="1" Height="6" Margin="0,8,0,8"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                          AutomationProperties.Name="Resize notes" />
+
+            <panels:CollapsiblePanel Grid.Row="2" Header="Summary (starts collapsed)" IsCollapsed="True">
+                <TextBlock TextWrapping="Wrap"
+                           Foreground="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}"
+                           Text="This panel started collapsed — a common side-panel default." />
+            </panels:CollapsiblePanel>
+        </Grid>
+    </Grid>
+</UserControl>

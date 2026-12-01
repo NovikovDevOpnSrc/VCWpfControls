@@ -30,6 +30,7 @@ public partial class MainWindow : Window
             new TreeListSampleViewModel(),
             new EditorsSampleViewModel(),
             new DockingSampleViewModel(),
+            new SplitCollapseSampleViewModel(),
             new WizardSampleViewModel(),
             new PivotSampleViewModel(),
             new GanttSampleViewModel(),

@@ -22,6 +22,8 @@
   href: editors.md
 - name: Докинг
   href: docking.md
+- name: Panels
+  href: panels.md
 - name: Справочник API
   href: ../api/
 - name: Движок сводных

@@ -462,6 +462,18 @@ public partial class PropertyExplorerSampleViewModel : SampleViewModelBase
     public override string Description => "The DevExpress-style live property editor: pick a library control and edit its real instance through the library's own PropertyGrid — every change applies to the sample immediately.";
 }
 
+public partial class SplitCollapseSampleViewModel : SampleViewModelBase
+{
+    /// <inheritdoc />
+    public override string Title => "Split & collapse";
+
+    /// <inheritdoc />
+    public override string Description => "A collapsible panel (header + chevron, keyboard Space/Enter, UIA ExpandCollapse) and themed splitters — drag the dots to resize, click the header to fold the content away.";
+
+    /// <summary>Sample rows for the panel's grid.</summary>
+    public ObservableCollection<Employee> Employees { get; } = new(SampleData.CreateEmployees(12));
+}
+
 public partial class SettingsSampleViewModel : SampleViewModelBase
 {
     private readonly Services.DemoSettings _settings;

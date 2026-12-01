@@ -22,6 +22,8 @@
   href: editors.md
 - name: 停靠
   href: docking.md
+- name: Panels
+  href: panels.md
 - name: API 参考
   href: ../api/
 - name: 透视引擎

@@ -22,6 +22,8 @@
   href: editors.md
 - name: Docking
   href: docking.md
+- name: Panels
+  href: panels.md
 - name: API Reference
   href: ../api/
 - name: Pivot engine
