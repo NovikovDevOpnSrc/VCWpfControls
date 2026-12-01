@@ -36,6 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   splitter and the panels below up, and the side panel is top-aligned so the collapsed
   card shrinks to the header band. The reflow pattern is documented in panels.md
   (en/ru/zh).
+- **Panels: the grid escaped the collapsed card's frame.** A top-aligned panel whose
+  content desired more height than the cell rendered at the constrained size, but the
+  template's StackPanel arranged the content at its desired height and the card Border
+  did not clip — grid rows painted BELOW the border. The template's root Border now
+  carries `ClipToBounds` (a card is the frame: nothing escapes it), and the demo panel
+  caps with `MaxHeight` so in a tight window the grid scrolls INSIDE the card instead
+  of being cut. Regression: `ConstrainedCard_NeverPaintsBeyondItsFrame` (the constraint
+  is honored + the frame clips) — injection-validated: removing the clip turns it red.
 
 ## [0.7.1] — 2026-11-30
 
