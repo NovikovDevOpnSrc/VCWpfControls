@@ -50,6 +50,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   splitter). The demo's horizontal splitter is gone (the vertical one stays — orthogonal
   to the vertical collapse, no conflict); the rule is documented in panels.md
   (en/ru/zh).
+- **Panels: the automation peer reported a zero bounding rectangle.** The
+  CollapsiblePanel peer returned `default` from `GetBoundingRectangleCore` — UIA clients
+  saw the panel at (0,0) with no size (found while pixel-verifying the header-overflow
+  report on a live instance). The peer now reports the real screen bounds and a
+  clickable point on the always-visible header band; `Peer_ReportsRealBoundsAndClickablePoint`
+  guards it. The reported header escape itself did NOT reproduce on the current build:
+  pixel probes on a live instance and a narrow-window stress instance (940px, headers
+  laid out ~400px past the viewport) show zero painted pixels beyond the card — the
+  earlier screenshot was from a pre-clip instance.
 
 ## [0.7.1] — 2026-11-30
 
