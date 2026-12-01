@@ -14,6 +14,16 @@ public sealed class GridColumnHeadersPresenter : Panel
 {
     private readonly Dictionary<GridColumnBase, GridColumnHeader> _headersByColumn = new();
 
+    static GridColumnHeadersPresenter()
+    {
+        // Headers arranged beyond the viewport (their slots sum wider than the grid)
+        // must never PAINT beyond it — the panel is a sibling of the scroll host, so
+        // nobody else clips it (a fragment of column captions leaked past the card
+        // when the grid was embedded in a collapsible panel).
+        ClipToBoundsProperty.OverrideMetadata(typeof(GridColumnHeadersPresenter), new PropertyMetadata(true));
+    }
+
+
     /// <summary>The owning grid, attached when the control template is applied.</summary>
     internal GridControl? Owner { get; set; }
 

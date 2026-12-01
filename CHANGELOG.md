@@ -59,6 +59,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pixel probes on a live instance and a narrow-window stress instance (940px, headers
   laid out ~400px past the viewport) show zero painted pixels beyond the card — the
   earlier screenshot was from a pre-clip instance.
+- **Grid: column headers painted past the viewport when the columns did not fit.** The
+  headers presenter is a SIBLING of the scroll host — nothing clipped it, so caption
+  fragments leaked beyond the grid edge whenever the total column width exceeded the
+  viewport (visible when the grid was embedded in a collapsible panel; the user's crop
+  showed exactly such a fragment). The presenter now carries `ClipToBounds`.
+  Additionally the grid's `MeasureOverride` clamps its desired width to the constraint —
+  a host that arranges children at their desired size (StackPanels, ContentPresenters)
+  used to get the overflowing width, and the horizontal scrollbar never appeared because
+  the viewport equaled the extent; with the clamp the grid fits the card and its own
+  scrollbar takes over. Regression: `HeaderBandClipTests` — overflowing columns, and the
+  rightmost 6px of the header band stay unpainted (injection-validated: the unclipped
+  presenter turns it red).
 
 ## [0.7.1] — 2026-11-30
 

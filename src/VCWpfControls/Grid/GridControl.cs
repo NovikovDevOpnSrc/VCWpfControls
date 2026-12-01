@@ -918,6 +918,17 @@ public partial class GridControl : ItemsControl
         var size = base.MeasureOverride(constraint);
         EnsureLayout();
         UpdateHorizontalScrollBar();
+
+        // A grid whose columns total more than the constraint must still DESIRE no more
+        // than the constraint: otherwise a host that arranges children at their desired
+        // size (StackPanels, ContentPresenters) lets it overflow the card — and the
+        // horizontal scrollbar never appears because the viewport equals the extent.
+        // The scrollbar below takes over the overflow.
+        if (!double.IsInfinity(constraint.Width) && size.Width > constraint.Width)
+        {
+            size = new Size(constraint.Width, size.Height);
+        }
+
         return size;
     }
 

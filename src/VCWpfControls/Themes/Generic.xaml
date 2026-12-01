@@ -475,12 +475,21 @@
                         BorderThickness="1"
                         CornerRadius="8"
                         ClipToBounds="True">
-                        <StackPanel>
+                        <!-- A GRID, not a StackPanel: a StackPanel arranges children at
+                             their DESIRED width — a grid control with wide columns
+                             overflowed the card. A Grid cell stretches the child to the
+                             card width and the content scrolls INSIDE. -->
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
                             <!-- The header is the panel's toggle: always visible, 32px
                                  target, transparent inline chrome (the app-wide implicit
                                  Button style would box it). -->
                             <ToggleButton
                                 x:Name="PART_Header"
+                                Grid.Row="0"
                                 AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
                                 MinHeight="32"
                                 Padding="12,0,12,0"
@@ -527,8 +536,9 @@
                             </ToggleButton>
                             <ContentPresenter
                                 x:Name="ExpandSite"
+                                Grid.Row="1"
                                 Margin="{TemplateBinding Padding}" />
-                        </StackPanel>
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsCollapsed" Value="True">
