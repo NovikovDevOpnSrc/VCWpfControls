@@ -110,6 +110,26 @@ public sealed class CollapsiblePanelTests
         }
     }
 
+    [StaFact]
+    public void Peer_ReportsRealBoundsAndClickablePoint()
+    {
+        var panel = MakePanel(out _);
+        try
+        {
+            var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(panel)!;
+            var rect = peer.GetBoundingRectangle();
+            Assert.True(rect.Width > 50 && rect.Height > 30,
+                $"the panel peer must report real screen bounds, got {rect} (a default rect hides the panel from UIA clients)");
+
+            var clickable = peer.GetClickablePoint();
+            Assert.True(rect.Contains(clickable), "a clickable point inside the panel (the always-visible header band)");
+        }
+        finally
+        {
+            ((Window)panel.Parent!).Close();
+        }
+    }
+
     private static void ClickLikeUser(System.Windows.Controls.Primitives.ToggleButton header)
     {
         header.IsChecked = !(header.IsChecked ?? false); // the toggle half (OnToggle)

@@ -159,8 +159,27 @@ public class CollapsiblePanel : ContentControl
         protected override bool IsOffscreenCore() => false;
         protected override bool IsPasswordCore() => false;
         protected override bool IsRequiredForFormCore() => false;
-        protected override System.Windows.Rect GetBoundingRectangleCore() => default;
-        protected override System.Windows.Point GetClickablePointCore() => default;
+        protected override System.Windows.Rect GetBoundingRectangleCore()
+        {
+            try
+            {
+                return new System.Windows.Rect(
+                    _owner.PointToScreen(new System.Windows.Point()),
+                    _owner.RenderSize);
+            }
+            catch
+            {
+                return default; // not yet rendered/loaded
+            }
+        }
+
+        protected override System.Windows.Point GetClickablePointCore()
+        {
+            var rect = GetBoundingRectangleCore();
+            return rect.IsEmpty ? default : new System.Windows.Point(
+                rect.X + rect.Width / 2,
+                rect.Y + Math.Min(rect.Height / 2, 20)); // the always-visible header band
+        }
         protected override List<System.Windows.Automation.Peers.AutomationPeer>? GetChildrenCore()
             => _owner.IsCollapsed
                 ? new List<System.Windows.Automation.Peers.AutomationPeer>()
