@@ -64,11 +64,10 @@ public class CollapsiblePanel : ContentControl
     {
         base.OnApplyTemplate();
 
-        if (GetTemplateChild("PART_Header") is ButtonBase header)
-        {
-            header.Click -= OnHeaderClick;
-            header.Click += OnHeaderClick;
-        }
+        // NOTE: the header click needs NO wiring here — the template's PART_Header
+        // toggle carries IsChecked={Binding IsCollapsed, TemplatedParent, TwoWay}. Wiring
+        // a Click handler ON TOP toggles twice and the panel flickers back open (the
+        // first user report of the control).
     }
 
     /// <inheritdoc />
@@ -86,10 +85,8 @@ public class CollapsiblePanel : ContentControl
         }
     }
 
-    /// <summary>Flips <see cref="IsCollapsed"/> (the header click and the automation path).</summary>
+    /// <summary>Flips <see cref="IsCollapsed"/> (the keyboard and the automation path; the header click flows through the template's two-way binding).</summary>
     public void Toggle() => SetCurrentValue(IsCollapsedProperty, !IsCollapsed);
-
-    private void OnHeaderClick(object sender, RoutedEventArgs e) => Toggle();
 
     private static void OnIsCollapsedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

@@ -21,6 +21,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   parity guard picks up the splitter, `SplitCollapsePageTests` e2e (collapse through the
   real UIA channel removes the grid from the tree, expand restores it). Docs:
   panels.md (en/ru/zh).
+- **Panels: the header click did not collapse the panel (first report of the control).**
+  The template's two-way `IsChecked ↔ IsCollapsed` binding was paired with a `Click`
+  handler that toggled AGAIN — the click netted to zero and the panel flickered back
+  open. The handler is gone (the binding carries the click; Space/Enter and the
+  automation pattern keep their own path). Regression: `HeaderClick_CollapsesInOneStep`
+  — a faithful click is the PAIR "IsChecked flip + Click event" (the UIA Toggle pattern
+  flips without Click and a bare `RaiseEvent(Click)` clicks without the flip — neither
+  alone reproduces the class); injection-validated: re-adding the click handler turns it
+  red.
 
 ## [0.7.1] — 2026-11-30
 

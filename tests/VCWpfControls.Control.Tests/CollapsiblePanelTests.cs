@@ -41,6 +41,45 @@ public sealed class CollapsiblePanelTests
         return panel;
     }
 
+    [StaFact]
+    public void HeaderClick_CollapsesInOneStep()
+    {
+        var panel = MakePanel(out _);
+        try
+        {
+            // The user path: clicking the header flips the header toggle — the collapse
+            // must land EXACTLY once (the first shipped version wired a Click handler on
+            // top of the two-way IsChecked binding: the click toggled twice and the
+            // panel flickered back open).
+            var header = Assert.IsType<System.Windows.Controls.Primitives.ToggleButton>(FindHeader(panel));
+            Assert.False(header.IsChecked);
+
+            // A REAL click = OnToggle (IsChecked flips; the binding pushes IsCollapsed)
+            // + the Click event. The UIA Toggle pattern flips WITHOUT Click and a bare
+            // RaiseEvent clicks WITHOUT the flip — only the PAIR reproduces the shipped
+            // double-toggle (click handler + two-way binding).
+            ClickLikeUser(header);
+            TestWindowHost.Pump();
+
+            Assert.True(header.IsChecked);
+            Assert.True(panel.IsCollapsed); // ONE step, not back to expanded
+
+            ClickLikeUser(header);
+            TestWindowHost.Pump();
+            Assert.False(panel.IsCollapsed);
+        }
+        finally
+        {
+            ((Window)panel.Parent!).Close();
+        }
+    }
+
+    private static void ClickLikeUser(System.Windows.Controls.Primitives.ToggleButton header)
+    {
+        header.IsChecked = !(header.IsChecked ?? false); // the toggle half (OnToggle)
+        header.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, header)); // the event half
+    }
+
     private static FrameworkElement? FindHeader(DependencyObject root)
     {
         if (root is FrameworkElement fe && fe.Name == "PART_Header")
