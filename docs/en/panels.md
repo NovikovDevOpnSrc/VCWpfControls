@@ -42,3 +42,22 @@ hover and keyboard focus. Works in both orientations; `ShowsPreview` is on by de
 
 Give every splitter an `AutomationProperties.Name` (it is a button-sized target for
 keyboard users); see the demo's "Split & collapse" page for the full layout.
+
+### Collapsing must reflow the neighbors
+
+The card's desired size IS header-only when collapsed — but the HOST layout decides
+whether anyone asks. In a star (`*`) row/column the Grid stretches the card and the
+neighbors never move; place the panel in an `Auto` row (with a `*` filler row below) and
+collapsing slides everything under it up:
+
+```xml
+<Grid.RowDefinitions>
+    <RowDefinition Height="Auto" MinHeight="40" /> <!-- the panel: header-only when collapsed -->
+    <RowDefinition Height="Auto" />                 <!-- the splitter -->
+    <RowDefinition Height="Auto" />                 <!-- the neighbor below -->
+    <RowDefinition Height="*" />                    <!-- the filler that absorbs the freed space -->
+</Grid.RowDefinitions>
+```
+
+For a side panel next to a splitter, `VerticalAlignment="Top"` on the panel makes the
+collapsed card visibly shrink to the header band instead of an empty stretched frame.

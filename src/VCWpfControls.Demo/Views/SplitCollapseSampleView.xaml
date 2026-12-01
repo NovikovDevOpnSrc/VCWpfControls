@@ -21,6 +21,7 @@
                    Text="Drag the dot grips to resize; click a panel header (or focus it and press Space) to collapse. The panel exposes UIA ExpandCollapse for screen readers." />
 
         <panels:CollapsiblePanel Grid.Row="1" Grid.Column="0" Header="Employee list"
+                                 VerticalAlignment="Top"
                                  AutomationProperties.AutomationId="SplitCollapsePanel">
             <grid:GridControl ItemsSource="{Binding Employees}"
                          AutoGenerateColumns="True" RowHeight="26" FrozenColumnCount="1" />
@@ -32,9 +33,13 @@
 
         <Grid Grid.Row="1" Grid.Column="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="*" MinHeight="120" />
+                <!-- Auto rows: a collapsed panel's desired size is header-only, so the
+                     splitter and everything below SLIDES UP — a star row would stretch
+                     the empty card and the neighbors would never move. -->
+                <RowDefinition Height="Auto" MinHeight="40" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <panels:CollapsiblePanel Grid.Row="0" Header="Notes" IsCollapsed="False">

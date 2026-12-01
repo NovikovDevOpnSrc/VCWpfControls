@@ -30,6 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   flips without Click and a bare `RaiseEvent(Click)` clicks without the flip — neither
   alone reproduces the class); injection-validated: re-adding the click handler turns it
   red.
+- **Panels demo/docs: collapsing must REFLOW the neighbors.** In a star (`*`) row the
+  Grid stretches the card and nothing moves when it folds — the demo now places the
+  right-column panels in `Auto` rows (with a `*` filler) so collapsing slides the
+  splitter and the panels below up, and the side panel is top-aligned so the collapsed
+  card shrinks to the header band. The reflow pattern is documented in panels.md
+  (en/ru/zh).
 
 ## [0.7.1] — 2026-11-30
 

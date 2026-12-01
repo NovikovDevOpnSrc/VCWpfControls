@@ -39,3 +39,21 @@
 
 为每个分隔条设置 `AutomationProperties.Name`（对键盘用户而言它是按钮大小的目标）；
 完整布局参见演示的 "Split & collapse" 页面。
+
+### 折叠应当让相邻元素重排
+
+折叠后卡片的期望尺寸只剩标题条 —— 但是否有人询问由宿主布局决定。在 `*`（星号）行/列中
+Grid 会拉伸卡片，相邻元素不会移动；把面板放进 `Auto` 行（下方留一个 `*` 填充行），
+折叠时其下所有内容都会上移：
+
+```xml
+<Grid.RowDefinitions>
+    <RowDefinition Height="Auto" MinHeight="40" /> <!-- 面板：折叠后只剩标题条 -->
+    <RowDefinition Height="Auto" />                 <!-- 分隔条 -->
+    <RowDefinition Height="Auto" />                 <!-- 下方相邻元素 -->
+    <RowDefinition Height="*" />                    <!-- 吸收释放空间的填充行 -->
+</Grid.RowDefinitions>
+```
+
+对于分隔条旁的侧面板，给面板设置 `VerticalAlignment="Top"`，折叠后的卡片会明显收缩为
+标题条，而不是空的拉伸框。
