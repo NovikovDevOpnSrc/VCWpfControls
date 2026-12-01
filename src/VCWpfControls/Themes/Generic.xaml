@@ -466,11 +466,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type panels:CollapsiblePanel}">
+                    <!-- ClipToBounds: a constrained card must NEVER paint its content
+                         beyond the frame (a top-aligned panel in a tight cell drew grid
+                         rows below the border — the first report of the control). -->
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="8">
+                        CornerRadius="8"
+                        ClipToBounds="True">
                         <StackPanel>
                             <!-- The header is the panel's toggle: always visible, 32px
                                  target, transparent inline chrome (the app-wide implicit

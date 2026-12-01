@@ -74,6 +74,42 @@ public sealed class CollapsiblePanelTests
         }
     }
 
+    [StaFact]
+    public void ConstrainedCard_NeverPaintsBeyondItsFrame()
+    {
+        // The first report of the control: a top-aligned panel in a tight cell drew its
+        // grid BELOW the card border — the template root must clip (the card is the
+        // frame; nothing escapes it), and the control itself must honor the constraint.
+        var content = new System.Windows.Controls.StackPanel();
+        for (var i = 0; i < 30; i++)
+        {
+            content.Children.Add(new System.Windows.Controls.TextBlock { Text = "row " + i });
+        }
+
+        var panel = new CollapsiblePanel
+        {
+            Header = "Tight",
+            Content = content,
+            Width = 300,
+            Height = 120, // far below the content's desired size
+            VerticalAlignment = VerticalAlignment.Top,
+        };
+        var window = TestWindowHost.Show(panel);
+        TestWindowHost.Pump();
+        try
+        {
+            Assert.Equal(120, panel.ActualHeight); // the constraint is honored
+
+            var root = System.Windows.Media.VisualTreeHelper.GetChild(panel, 0);
+            var border = Assert.IsType<System.Windows.Controls.Border>(root);
+            Assert.True(border.ClipToBounds, "the card frame must clip — content never paints beyond the border");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     private static void ClickLikeUser(System.Windows.Controls.Primitives.ToggleButton header)
     {
         header.IsChecked = !(header.IsChecked ?? false); // the toggle half (OnToggle)

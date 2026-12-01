@@ -20,8 +20,11 @@
                    Foreground="{DynamicResource {x:Static grid:GridResources.MutedTextKey}}"
                    Text="Drag the dot grips to resize; click a panel header (or focus it and press Space) to collapse. The panel exposes UIA ExpandCollapse for screen readers." />
 
+        <!-- Top-aligned + MaxHeight: the collapsed card shrinks to the header band,
+             and in a tight window the grid scrolls INSIDE the capped card instead of
+             overflowing it. -->
         <panels:CollapsiblePanel Grid.Row="1" Grid.Column="0" Header="Employee list"
-                                 VerticalAlignment="Top"
+                                 VerticalAlignment="Top" MaxHeight="520"
                                  AutomationProperties.AutomationId="SplitCollapsePanel">
             <grid:GridControl ItemsSource="{Binding Employees}"
                          AutoGenerateColumns="True" RowHeight="26" FrozenColumnCount="1" />
